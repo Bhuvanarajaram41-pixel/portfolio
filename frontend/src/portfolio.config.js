@@ -423,6 +423,20 @@ export const portfolioConfig = {
       ],
       image: '/assets/Matlab.jpeg',
       badge: 'MathWorks 100% Verified'
+    },
+    {
+      id: 'tata-genai-data-analytics',
+      title: 'GenAI Powered Data Analytics Job Simulation',
+      issuer: 'Tata Group / Forage',
+      category: 'Technical Certification',
+      date: 'November 2026',
+      description: 'Completed the Tata GenAI-Powered Data Analytics Job Simulation offered by Tata through Forage, gaining practical experience in Exploratory Data Analysis, risk profiling, AI-Powered delinquency prediction, Business reporting, data storytelling and implementing AI-driven collections strategies.',
+      highlights: [
+        'Hands-on coursework in EDA, risk profiling & AI-powered delinquency prediction',
+        'Verified capstone — signed by Tom Brunskill, Co-Founder of Forage'
+      ],
+      image: '/assets/tata_certificate.jpeg',
+      badge: 'Verified Credential'
     }
   ],
 
