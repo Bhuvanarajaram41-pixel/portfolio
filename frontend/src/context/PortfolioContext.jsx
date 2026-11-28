@@ -5,11 +5,36 @@ const PortfolioContext = createContext(null);
 
 export function PortfolioProvider({ children }) {
   const [config, setConfig] = useState(() => {
-    // Check if author made in-browser edits saved in localStorage
+    // Always start from the latest source config, then merge any
+    // localStorage overrides on top. This ensures newly added items
+    // in portfolio.config.js (like fixed image paths) are reflected
+    // even when localStorage has older author edits.
     try {
       const saved = localStorage.getItem('bhuvaneshwari_portfolio_config');
       if (saved) {
-        return JSON.parse(saved);
+        const savedConfig = JSON.parse(saved);
+        // Merge: use initialConfig as base, overlay saved edits,
+        // but always take the latest achievements/projects from config
+        // if the saved version has fewer items (new ones were added in code).
+        const merged = { ...initialConfig, ...savedConfig };
+        // If config file has more achievements than localStorage, use config's
+        if (initialConfig.achievements && initialConfig.achievements.length > (savedConfig.achievements || []).length) {
+          merged.achievements = initialConfig.achievements;
+        }
+        // Fix any image paths that reference local filesystem paths
+        if (merged.achievements) {
+          merged.achievements = merged.achievements.map(a => {
+            if (a.image && (a.image.includes('C:') || a.image.includes('Users') || a.image.includes('Downloads'))) {
+              // Try to find matching achievement in initialConfig with correct path
+              const match = initialConfig.achievements.find(ic => ic.id === a.id || ic.title === a.title);
+              if (match && match.image) {
+                return { ...a, image: match.image };
+              }
+            }
+            return a;
+          });
+        }
+        return merged;
       }
     } catch (e) {
       console.warn('Error reading saved portfolio config:', e);
